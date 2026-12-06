@@ -1784,3 +1784,423 @@ h1 span {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* =========================================
+   TELA INICIAL - VÍDEO DE FUNDO
+   ========================================= */
+
+.welcome-screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+
+  /* Remove completamente o fundo verde */
+  background: transparent !important;
+}
+
+/* Vídeo de fundo */
+
+.welcome-screen .welcome-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+}
+
+/* Camada escura sobre o vídeo */
+
+.welcome-screen .welcome-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(7, 16, 13, 0.96) 0%,
+    rgba(7, 16, 13, 0.88) 30%,
+    rgba(7, 16, 13, 0.58) 52%,
+    rgba(7, 16, 13, 0.12) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Desfoque concentrado à esquerda */
+
+.welcome-screen .welcome-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 30%,
+    transparent 75%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 30%,
+    transparent 75%
+  );
+}
+
+/* Conteúdo sempre na frente do vídeo */
+
+.welcome-screen .hero {
+  position: relative;
+  z-index: 2;
+
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.welcome-screen .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Esconde qualquer elemento antigo do círculo */
+
+.welcome-screen .hero-visual {
+  display: none !important;
+}
+
+.welcome-screen .page-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ajustes para telas menores */
+
+@media (max-width: 700px) {
+  .welcome-screen .welcome-overlay {
+    background: rgba(7, 16, 13, 0.72);
+  }
+
+  .welcome-screen .welcome-overlay::before {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+}
+
+
+/* =========================================
+   MELHORIAS DE NAVEGAÇÃO E ROLAGEM
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+/* Tela inicial sem rolagem em computadores */
+
+@media (min-width: 751px) {
+  body:has(.welcome-screen) {
+    overflow: hidden;
+  }
+
+  .welcome-screen {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .welcome-screen .hero {
+    min-height: 0;
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .welcome-screen .hero-footer {
+    margin-top: 35px;
+  }
+}
+
+/* =========================================
+   LOGO INTERATIVA
+   ========================================= */
+
+.sidebar-logo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f1eee4;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-logo:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.sidebar-logo:focus-visible {
+  outline: 2px solid #a5d6bf;
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+.sidebar-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   CARTÕES DOS PERÍODOS COM IMAGENS
+   ========================================= */
+
+.period-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 250px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  background-image:
+    linear-gradient(
+      0deg,
+      rgba(8, 17, 13, 0.96) 0%,
+      rgba(8, 17, 13, 0.58) 48%,
+      rgba(8, 17, 13, 0.12) 100%
+    ),
+    var(--period-image);
+
+  background-size: cover;
+  background-position: center;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.period-card:hover {
+  transform: translateY(-6px);
+  border-color: #a5d6bf;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.period-card > span,
+.period-card h2,
+.period-card p {
+  position: relative;
+  z-index: 1;
+}
+
+.period-card h2 {
+  margin-top: 12px;
+}
+
+.period-card p {
+  line-height: 1.6;
+}
+
+/* Acessibilidade: reduz animações quando solicitado */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .period-card,
+  .sidebar-logo {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   SCROLL SUAVE
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.museum-layout,
+.museum-main,
+#museumContent {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .museum-layout,
+  .museum-main,
+  #museumContent {
+    scroll-behavior: auto;
+  }
+}
+
+/* =========================================
+   TELA INICIAL SEM ROLAGEM NO DESKTOP
+========================================= */
+
+@media (min-width: 701px) {
+  body.welcome-active {
+    overflow: hidden;
+  }
+
+  .welcome-screen {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* =========================================
+   LOGO CLICÁVEL DA SIDEBAR
+========================================= */
+
+.sidebar-logo {
+  width: 100%;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+}
+
+.sidebar-logo:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   IMAGENS DOS CARDS DE PERÍODO
+========================================= */
+
+.period-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0;
+  text-align: left;
+}
+
+.period-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.period-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.period-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 12, 10, 0.96) 0%,
+    rgba(5, 12, 10, 0.65) 45%,
+    rgba(5, 12, 10, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.period-card:hover .period-card-image img {
+  transform: scale(1.06);
+}
+
+.period-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.period-card-content span {
+  margin-bottom: auto;
+}
+
+.period-card-content h2 {
+  margin-bottom: 8px;
+}
+
+.period-card-content p {
+  margin-bottom: 10px;
+}
+
+.period-card-content small {
+  opacity: 0.75;
+}
+
+
+/* BOTÃO VOLTAR AOS DINOSSAUROS */
+.species-page .back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 13px 24px;
+  margin-bottom: 24px;
+
+  background: #b9d9c8;
+  color: #10251b;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.species-page .back-button:hover {
+  background: #d0eadb;
+  transform: translateX(-3px);
+}
+
+.species-page .back-button:focus-visible {
+  outline: 3px solid #d0eadb;
+  outline-offset: 3px;
+}

@@ -142,8 +142,6 @@ export function renderDinosaur(id) {
         ← Voltar aos dinossauros
       </button>
 
-      <span class="eyebrow">FICHA DO DINOSSAURO / ${dino.age.toUpperCase()}</span>
-
       <h1>${dino.name}</h1>
 
       <p class="species-description">${dino.description}</p>

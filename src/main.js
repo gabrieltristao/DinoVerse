@@ -37,8 +37,56 @@ initializeFossil(app);
 let currentScreen = 'welcome';
 let selectedDinosaurIndex = 0;
 
-function showMuseum() {
+// Registra a tela atual no histórico do navegador.
+function saveHistory(view, data = {}, push = true) {
+  const state = {
+    dinoVerse: true,
+    view,
+    ...data
+  };
+
+  if (push) {
+    history.pushState(state, '', location.href);
+  } else {
+    history.replaceState(state, '', location.href);
+  }
+}
+
+function createWelcomeGuideSlot() {
+  const welcomeScreen = app.querySelector('.welcome-screen');
+
+  if (!welcomeScreen) return;
+
+  const slot = document.createElement('div');
+  slot.id = 'gestureGuideSlot';
+
+  const hero = welcomeScreen.querySelector('.hero');
+
+  if (hero) {
+    welcomeScreen.insertBefore(slot, hero);
+  } else {
+    welcomeScreen.prepend(slot);
+  }
+}
+
+function showWelcome(push = true) {
+  currentScreen = 'welcome';
+
+  saveHistory('welcome', {}, push);
+
+  document.body.classList.add('welcome-active');
+
+  app.innerHTML = renderMuseum();
+
+  createWelcomeGuideSlot();
+}
+
+function showMuseum(push = true) {
   currentScreen = 'museum';
+
+  saveHistory('museum', {}, push);
+
+  document.body.classList.remove('welcome-active');
 
   app.innerHTML = `
     <main class="museum-layout">
@@ -59,8 +107,10 @@ function showMuseum() {
   `;
 }
 
-function showOverview() {
+function showOverview(push = true) {
   currentScreen = 'museum';
+
+  saveHistory('overview', {}, push);
 
   const museumContent = document.querySelector('#museumContent');
 
@@ -71,23 +121,30 @@ function showOverview() {
   updateActiveMenu('home');
 }
 
-function showPeriod(periodId) {
+function showPeriod(periodId, push = true) {
   currentScreen = periodId;
 
   selectedDinosaurIndex = 0;
 
-  document.querySelector('#museumContent').innerHTML =
-    renderPeriod(periodId);
+  saveHistory('period', { periodId }, push);
+
+  const museumContent = document.querySelector('#museumContent');
+
+  if (!museumContent) return;
+
+  museumContent.innerHTML = renderPeriod(periodId);
 
   updateActiveMenu(periodId);
 }
 
-function showDinosaur(dinosaurId) {
+function showDinosaur(dinosaurId, push = true) {
   const dinosaur = dinosaurs[dinosaurId];
 
   if (!dinosaur) return;
 
   currentScreen = dinosaurId;
+
+  saveHistory('dinosaur', { dinosaurId }, push);
 
   document.querySelector('#museumContent').innerHTML =
     renderDinosaur(dinosaurId);
@@ -106,10 +163,57 @@ function updateActiveMenu(periodId) {
   });
 }
 
+// Reage aos botões Voltar e Avançar do navegador.
+window.addEventListener('popstate', (event) => {
+  const state = event.state;
+
+  // Ignora entradas que não pertencem ao DinoVerse.
+  if (!state?.dinoVerse) return;
+
+  switch (state.view) {
+    case 'welcome':
+      showWelcome(false);
+      break;
+
+    case 'museum':
+      showMuseum(false);
+      break;
+
+    case 'overview':
+      if (!document.querySelector('#museumContent')) {
+        showMuseum(false);
+      }
+      showOverview(false);
+      break;
+
+    case 'period':
+      if (!document.querySelector('#museumContent')) {
+        showMuseum(false);
+      }
+      showPeriod(state.periodId, false);
+      break;
+
+    case 'dinosaur':
+      if (!document.querySelector('#museumContent')) {
+        showMuseum(false);
+      }
+      showDinosaur(state.dinosaurId, false);
+      break;
+
+    default:
+      showWelcome(false);
+  }
+});
+
 app.addEventListener('click', (event) => {
 
   if (event.target.closest('#enterMuseum')) {
     showMuseum();
+    return;
+  }
+
+  if (event.target.closest('#homeLogo')) {
+    showWelcome();
     return;
   }
 
@@ -140,27 +244,8 @@ app.addEventListener('click', (event) => {
   }
 });
 
-app.innerHTML = renderMuseum();
-
-// Reserva um espaço para o guia também na tela inicial.
-function createWelcomeGuideSlot() {
-  const welcomeScreen = app.querySelector('.welcome-screen');
-
-  if (!welcomeScreen) return;
-
-  const slot = document.createElement('div');
-  slot.id = 'gestureGuideSlot';
-
-  const hero = welcomeScreen.querySelector('.hero');
-
-  if (hero) {
-    welcomeScreen.insertBefore(slot, hero);
-  } else {
-    welcomeScreen.prepend(slot);
-  }
-}
-
-createWelcomeGuideSlot();
+// Inicializa o histórico na tela de boas-vindas.
+showWelcome(false);
 
 initializeGestures({
   getScreen: () => currentScreen,
@@ -226,7 +311,6 @@ initializeGestures({
     zoomGestureModels(direction);
   },
 
-  // Polegar para cima: abre ou fecha o FOSSIL.
   onToggleFossil: () => {
     toggleFossil();
   }

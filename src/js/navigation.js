@@ -2,13 +2,19 @@
 export function renderNavigation() {
   return `
     <aside class="sidebar">
-      <div class="sidebar-logo">
+      <button
+        class="sidebar-logo"
+        id="homeLogo"
+        type="button"
+        aria-label="Voltar à tela inicial do DinoVerse"
+        title="Voltar à tela inicial"
+      >
         <span class="logo-symbol">D</span>
         <div>
           <strong>DinoVerse</strong>
           <small>MUSEU VIRTUAL</small>
         </div>
-      </div>
+      </button>
 
       <div class="menu-section">
         <span class="menu-label">EXPLORAÇÃO</span>

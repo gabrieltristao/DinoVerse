@@ -2,14 +2,20 @@
 export function renderMuseum() {
   return `
     <main class="welcome-screen">
-      <header class="topbar">
-        <a class="logo" href="#">
-          <span class="logo-symbol">D</span>
-          <span>DinoVerse</span>
-        </a>
 
-        <span class="topbar-label">MUSEU VIRTUAL</span>
-      </header>
+      <video
+        class="welcome-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="/videos/dinoverso-intro.mp4" type="video/mp4" />
+      </video>
+
+      <div class="welcome-overlay" aria-hidden="true"></div>
 
       <section class="hero">
         <div class="hero-content">
@@ -35,18 +41,9 @@ export function renderMuseum() {
             <span>2D + 3D</span>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="visual-circle">
-            <span class="visual-symbol">✧</span>
-            <span class="visual-caption">ERA MESOZOICA</span>
-          </div>
-        </div>
       </section>
 
       <footer class="page-footer">
-        <span>DINOVERSE © 2026</span>
-        <span>DESCUBRA. EXPLORE. APRENDA.</span>
       </footer>
     </main>
   `;

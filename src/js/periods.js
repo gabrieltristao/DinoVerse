@@ -4,6 +4,7 @@ const periods = {
     name: 'Triássico',
     subtitle: 'O surgimento dos dinossauros',
     years: '252 a 201 milhões de anos atrás',
+    image: '/images/periods/triassico.png',
     description:
       'Explore o período em que os primeiros dinossauros surgiram.',
     dinosaurs: [
@@ -17,6 +18,7 @@ const periods = {
     name: 'Jurássico',
     subtitle: 'A ascensão dos gigantes',
     years: '201 a 145 milhões de anos atrás',
+    image: '/images/periods/jurassico.png',
     description:
       'Conheça os enormes saurópodes, estegossauros e grandes predadores.',
     dinosaurs: [
@@ -30,6 +32,7 @@ const periods = {
     name: 'Cretáceo',
     subtitle: 'Os últimos grandes dinossauros',
     years: '145 a 66 milhões de anos atrás',
+    image: '/images/periods/cretaceo.png',
     description:
       'Descubra alguns dos dinossauros mais conhecidos do planeta.',
     dinosaurs: [
@@ -134,23 +137,28 @@ export function renderHome() {
 
       <div class="period-cards">
 
-        <button class="period-card" data-period="triassico">
-          <span>01</span>
-          <h2>Triássico</h2>
-          <p>O surgimento dos dinossauros</p>
-        </button>
+        ${Object.entries(periods).map(([id, period], index) => `
+          <button
+            class="period-card"
+            data-period="${id}"
+            type="button"
+          >
+            <div class="period-card-image">
+              <img
+                src="${period.image}"
+                alt="Paisagem representando o período ${period.name}"
+                loading="lazy"
+              >
+            </div>
 
-        <button class="period-card" data-period="jurassico">
-          <span>02</span>
-          <h2>Jurássico</h2>
-          <p>A ascensão dos gigantes</p>
-        </button>
-
-        <button class="period-card" data-period="cretaceo">
-          <span>03</span>
-          <h2>Cretáceo</h2>
-          <p>Os últimos grandes dinossauros</p>
-        </button>
+            <div class="period-card-content">
+              <span>0${index + 1}</span>
+              <h2>${period.name}</h2>
+              <p>${period.subtitle}</p>
+              <small>${period.years}</small>
+            </div>
+          </button>
+        `).join('')}
 
       </div>
     </section>
