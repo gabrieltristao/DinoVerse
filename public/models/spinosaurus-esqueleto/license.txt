@@ -1,0 +1,11 @@
+Model Information:
+* title:	Simple Spinosaurus Skeleton Rigged
+* source:	https://sketchfab.com/3d-models/simple-spinosaurus-skeleton-rigged-461a9ba326764ffe85c32c5d3897fdb3
+* author:	SpinotroniC (https://sketchfab.com/ignitedbonnie2005)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Simple Spinosaurus Skeleton Rigged" (https://sketchfab.com/3d-models/simple-spinosaurus-skeleton-rigged-461a9ba326764ffe85c32c5d3897fdb3) by SpinotroniC (https://sketchfab.com/ignitedbonnie2005) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)

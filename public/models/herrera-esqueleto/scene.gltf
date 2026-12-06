@@ -1,0 +1,271 @@
+{
+  "accessors": [
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 65532,
+      "max": [
+        79.86200714111328,
+        56.7432746887207,
+        187.5495147705078
+      ],
+      "min": [
+        30.73789405822754,
+        -69.7767333984375,
+        -111.53112030029297
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 786384,
+      "componentType": 5126,
+      "count": 65532,
+      "max": [
+        0.9999879598617554,
+        0.9999897480010986,
+        0.9998297691345215
+      ],
+      "min": [
+        -0.9999846816062927,
+        -0.9999915957450867,
+        -0.9999931454658508
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 345342,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 1572768,
+      "componentType": 5126,
+      "count": 65533,
+      "max": [
+        78.51972961425781,
+        62.23525619506836,
+        187.49037170410156
+      ],
+      "min": [
+        25.61028480529785,
+        -93.59475708007813,
+        -57.424137115478516
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 2359164,
+      "componentType": 5126,
+      "count": 65533,
+      "max": [
+        0.9999531507492065,
+        0.9999923706054688,
+        0.9999843239784241
+      ],
+      "min": [
+        -0.999975860118866,
+        -0.9999915957450867,
+        -0.9999887347221375
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 1381368,
+      "componentType": 5125,
+      "count": 336444,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 3145560,
+      "componentType": 5126,
+      "count": 26592,
+      "max": [
+        78.59339141845703,
+        58.566795349121094,
+        143.82078552246094
+      ],
+      "min": [
+        26.47669792175293,
+        -99.0602035522461,
+        -73.08403015136719
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 3464664,
+      "componentType": 5126,
+      "count": 26592,
+      "max": [
+        0.999945342540741,
+        0.9999979734420776,
+        0.9998107552528381
+      ],
+      "min": [
+        -0.9999701976776123,
+        -0.9998105764389038,
+        -0.9997931718826294
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 2727144,
+      "componentType": 5125,
+      "count": 120285,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Olof Moleman (https://sketchfab.com/lordtrilobite)",
+      "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+      "source": "https://sketchfab.com/3d-models/gnathovorax-skull-f1a37a8f6a534a2191b1f6f0c7299d69",
+      "title": "Gnathovorax Skull"
+    },
+    "generator": "Sketchfab-12.68.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 3208284,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 3783768,
+      "byteOffset": 3208284,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 6992052,
+      "uri": "scene.bin"
+    }
+  ],
+  "materials": [
+    {
+      "name": "material_0",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.4444162003819067,
+          0.2587094235421672,
+          0.17535718030583694,
+          1.0
+        ],
+        "metallicFactor": 0.259289777185235,
+        "roughnessFactor": 0.596253286683573
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Object_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0
+          },
+          "indices": 2,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Object_1",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 4,
+            "POSITION": 3
+          },
+          "indices": 5,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Object_2",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 6
+          },
+          "indices": 8,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.9924911856651306,
+        -0.1223162114620211,
+        0.0,
+        0.0,
+        0.1223162114620211,
+        -0.9924911856651306,
+        0.0,
+        0.0,
+        15.085845947265613,
+        53.8842658996582,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2,
+        3,
+        4
+      ],
+      "name": "Skull_Gnathovorax.obj.cleaner.materialmerger.gles"
+    },
+    {
+      "mesh": 0,
+      "name": "Object_2"
+    },
+    {
+      "mesh": 1,
+      "name": "Object_3"
+    },
+    {
+      "mesh": 2,
+      "name": "Object_4"
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ]
+}

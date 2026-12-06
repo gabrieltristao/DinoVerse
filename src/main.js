@@ -1,0 +1,233 @@
+
+import './css/style.css';
+
+import { renderMuseum } from './js/museum.js';
+import { renderNavigation } from './js/navigation.js';
+
+import {
+  renderHome,
+  renderPeriod,
+  selectDinosaurCard,
+  getSelectedDinosaurId
+} from './js/periods.js';
+
+import {
+  dinosaurs,
+  renderDinosaur,
+  initializeDinosaurViewers
+} from './js/species.js';
+
+import {
+  renderFossil,
+  initializeFossil,
+  toggleFossil
+} from './js/fossil.js';
+
+import { initializeGestures } from './js/gestures.js';
+
+import {
+  rotateGestureModels,
+  zoomGestureModels
+} from './js/viewer3d.js';
+
+const app = document.querySelector('#app');
+
+initializeFossil(app);
+
+let currentScreen = 'welcome';
+let selectedDinosaurIndex = 0;
+
+function showMuseum() {
+  currentScreen = 'museum';
+
+  app.innerHTML = `
+    <main class="museum-layout">
+      ${renderNavigation()}
+
+      <div class="museum-main">
+
+        <div id="gestureGuideSlot"></div>
+
+        <div class="museum-content" id="museumContent">
+          ${renderHome()}
+        </div>
+
+      </div>
+    </main>
+
+    ${renderFossil()}
+  `;
+}
+
+function showOverview() {
+  currentScreen = 'museum';
+
+  const museumContent = document.querySelector('#museumContent');
+
+  if (!museumContent) return;
+
+  museumContent.innerHTML = renderHome();
+
+  updateActiveMenu('home');
+}
+
+function showPeriod(periodId) {
+  currentScreen = periodId;
+
+  selectedDinosaurIndex = 0;
+
+  document.querySelector('#museumContent').innerHTML =
+    renderPeriod(periodId);
+
+  updateActiveMenu(periodId);
+}
+
+function showDinosaur(dinosaurId) {
+  const dinosaur = dinosaurs[dinosaurId];
+
+  if (!dinosaur) return;
+
+  currentScreen = dinosaurId;
+
+  document.querySelector('#museumContent').innerHTML =
+    renderDinosaur(dinosaurId);
+
+  initializeDinosaurViewers(dinosaurId);
+
+  updateActiveMenu(dinosaur.period);
+}
+
+function updateActiveMenu(periodId) {
+  document.querySelectorAll('.menu-item').forEach(item => {
+    item.classList.toggle(
+      'active',
+      item.dataset.period === periodId
+    );
+  });
+}
+
+app.addEventListener('click', (event) => {
+
+  if (event.target.closest('#enterMuseum')) {
+    showMuseum();
+    return;
+  }
+
+  const dinosaurButton = event.target.closest('[data-dinosaur]');
+
+  if (dinosaurButton) {
+    showDinosaur(dinosaurButton.dataset.dinosaur);
+    return;
+  }
+
+  const backButton = event.target.closest('[data-back-period]');
+
+  if (backButton) {
+    showPeriod(backButton.dataset.backPeriod);
+    return;
+  }
+
+  const periodButton = event.target.closest('[data-period]');
+
+  if (periodButton) {
+    const periodId = periodButton.dataset.period;
+
+    if (periodId === 'home') {
+      showOverview();
+    } else {
+      showPeriod(periodId);
+    }
+  }
+});
+
+app.innerHTML = renderMuseum();
+
+// Reserva um espaço para o guia também na tela inicial.
+function createWelcomeGuideSlot() {
+  const welcomeScreen = app.querySelector('.welcome-screen');
+
+  if (!welcomeScreen) return;
+
+  const slot = document.createElement('div');
+  slot.id = 'gestureGuideSlot';
+
+  const hero = welcomeScreen.querySelector('.hero');
+
+  if (hero) {
+    welcomeScreen.insertBefore(slot, hero);
+  } else {
+    welcomeScreen.prepend(slot);
+  }
+}
+
+createWelcomeGuideSlot();
+
+initializeGestures({
+  getScreen: () => currentScreen,
+
+  getGuideContainer: () => {
+    return document.querySelector('#gestureGuideSlot');
+  },
+
+  onOpenPalm: () => {
+    if (currentScreen === 'welcome') {
+      showMuseum();
+    } else if (currentScreen !== 'museum') {
+      showOverview();
+    }
+  },
+
+  onFingerCount: (count) => {
+    const periods = {
+      1: 'triassico',
+      2: 'jurassico',
+      3: 'cretaceo'
+    };
+
+    const selectedPeriod = periods[count];
+
+    if (selectedPeriod) {
+      showPeriod(selectedPeriod);
+    }
+  },
+
+  onSwipe: (movement) => {
+    const cards = document.querySelectorAll('.dinosaur-card');
+
+    if (!cards.length) return;
+
+    if (movement > 0) {
+      selectedDinosaurIndex--;
+    } else {
+      selectedDinosaurIndex++;
+    }
+
+    selectedDinosaurIndex = Math.max(
+      0,
+      Math.min(selectedDinosaurIndex, cards.length - 1)
+    );
+
+    selectDinosaurCard(selectedDinosaurIndex);
+  },
+
+  onConfirmSelection: () => {
+    const dinosaurId = getSelectedDinosaurId();
+
+    if (dinosaurId) {
+      showDinosaur(dinosaurId);
+    }
+  },
+
+  onModelRotate: (horizontal, vertical) => {
+    rotateGestureModels(horizontal, vertical);
+  },
+
+  onModelZoom: (direction) => {
+    zoomGestureModels(direction);
+  },
+
+  // Polegar para cima: abre ou fecha o FOSSIL.
+  onToggleFossil: () => {
+    toggleFossil();
+  }
+});

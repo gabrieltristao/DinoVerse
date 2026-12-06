@@ -1,0 +1,260 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 56185,
+      "max": [
+        7.591392993927002,
+        11.24437427520752,
+        0.8930109739303589
+      ],
+      "min": [
+        -3.3623011112213135,
+        4.488249778747559,
+        -3.231703996658325
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 674220,
+      "componentType": 5126,
+      "count": 56185,
+      "max": [
+        0.9999155402183533,
+        0.9997807145118713,
+        0.9999634623527527
+      ],
+      "min": [
+        -0.999985933303833,
+        -0.9999660849571228,
+        -0.9999549984931946
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 56185,
+      "max": [
+        0.9999507665634155,
+        0.9999690055847168,
+        0.9998879432678223,
+        1.0
+      ],
+      "min": [
+        -0.999987781047821,
+        -0.9999222159385681,
+        -0.999962568283081,
+        1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 898960,
+      "componentType": 5126,
+      "count": 56185,
+      "max": [
+        0.7333333492279053,
+        0.7568627595901489,
+        0.8470588326454163,
+        1.0
+      ],
+      "min": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 56185,
+      "max": [
+        0.9999790191650391,
+        0.9982550144195557
+      ],
+      "min": [
+        9.999999974752427e-07,
+        6.000000212225132e-06
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 299997,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "GM3Dscan (https://sketchfab.com/GM3Dscan)",
+      "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+      "source": "https://sketchfab.com/3d-models/coelophysis-bauri-8ff7660b4abd4822bd51e61dcd09de0c",
+      "title": "Coelophysis bauri"
+    },
+    "generator": "Sketchfab-12.67.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 1199988,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 449480,
+      "byteOffset": 1199988,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 1348440,
+      "byteOffset": 1649468,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 1797920,
+      "byteOffset": 2997908,
+      "byteStride": 16,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 4795828,
+      "uri": "scene.bin"
+    }
+  ],
+  "images": [
+    {
+      "uri": "textures/Coelophysis_bauri_baseColor.jpeg"
+    },
+    {
+      "uri": "textures/Coelophysis_bauri_metallicRoughness.png"
+    },
+    {
+      "uri": "textures/Coelophysis_bauri_normal.png"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "Coelophysis_bauri",
+      "normalTexture": {
+        "index": 2
+      },
+      "occlusionTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0.0,
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Object_0",
+      "primitives": [
+        {
+          "attributes": {
+            "COLOR_0": 3,
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TANGENT": 2,
+            "TEXCOORD_0": 4
+          },
+          "indices": 5,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        0.9026395678520203,
+        -0.03611466661095629,
+        0.42887935042381287,
+        0.0,
+        0.3901311457157135,
+        -0.352181166410446,
+        -0.8507444262504579,
+        0.0,
+        0.18176758289337158,
+        0.9352348446846009,
+        -0.3038032054901121,
+        0.0,
+        -2.65047287940979,
+        2.7710008621215825,
+        -2.436224460601806,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "name": "Coelophysis_bauri.obj.cleaner.materialmerger.gles"
+    },
+    {
+      "mesh": 0,
+      "name": "Object_2"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    }
+  ]
+}

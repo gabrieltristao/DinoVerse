@@ -1,0 +1,11 @@
+Model Information:
+* title:	Stegosaurus skeleton
+* source:	https://sketchfab.com/3d-models/stegosaurus-skeleton-bca2e8f0a4e84cdda146bbd286f0e84a
+* author:	Olof Moleman (https://sketchfab.com/lordtrilobite)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Stegosaurus skeleton" (https://sketchfab.com/3d-models/stegosaurus-skeleton-bca2e8f0a4e84cdda146bbd286f0e84a) by Olof Moleman (https://sketchfab.com/lordtrilobite) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)

@@ -1,0 +1,11 @@
+Model Information:
+* title:	T-rex_whole_mm_1-20_scale
+* source:	https://sketchfab.com/3d-models/t-rex-whole-mm-1-20-scale-5c8e2fdfabe145d3a95c001ae91b1d6e
+* author:	Proflibrary09 (https://sketchfab.com/Proflibrary09)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "T-rex_whole_mm_1-20_scale" (https://sketchfab.com/3d-models/t-rex-whole-mm-1-20-scale-5c8e2fdfabe145d3a95c001ae91b1d6e) by Proflibrary09 (https://sketchfab.com/Proflibrary09) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

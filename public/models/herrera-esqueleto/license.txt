@@ -1,0 +1,11 @@
+Model Information:
+* title:	Gnathovorax Skull
+* source:	https://sketchfab.com/3d-models/gnathovorax-skull-f1a37a8f6a534a2191b1f6f0c7299d69
+* author:	Olof Moleman (https://sketchfab.com/lordtrilobite)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Gnathovorax Skull" (https://sketchfab.com/3d-models/gnathovorax-skull-f1a37a8f6a534a2191b1f6f0c7299d69) by Olof Moleman (https://sketchfab.com/lordtrilobite) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)

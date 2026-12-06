@@ -1,0 +1,11 @@
+Model Information:
+* title:	Diplodocus
+* source:	https://sketchfab.com/3d-models/diplodocus-157b9b7eaef74f44bf4a5d3b986a5b9c
+* author:	kenchoo (https://sketchfab.com/kenchoo)
+
+Model License:
+* license type:	CC-BY-NC-ND-4.0 (http://creativecommons.org/licenses/by-nc-nd/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions can not be distributed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Diplodocus" (https://sketchfab.com/3d-models/diplodocus-157b9b7eaef74f44bf4a5d3b986a5b9c) by kenchoo (https://sketchfab.com/kenchoo) licensed under CC-BY-NC-ND-4.0 (http://creativecommons.org/licenses/by-nc-nd/4.0/)

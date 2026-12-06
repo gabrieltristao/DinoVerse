@@ -1,0 +1,11 @@
+Model Information:
+* title:	plateosaurus
+* source:	https://sketchfab.com/3d-models/plateosaurus-1d6dc7ea620149a8a15599bd07bcd49f
+* author:	slang107123456789 (https://sketchfab.com/slang107123456789)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "plateosaurus" (https://sketchfab.com/3d-models/plateosaurus-1d6dc7ea620149a8a15599bd07bcd49f) by slang107123456789 (https://sketchfab.com/slang107123456789) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

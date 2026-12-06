@@ -1,0 +1,11 @@
+Model Information:
+* title:	Coelophysis bauri
+* source:	https://sketchfab.com/3d-models/coelophysis-bauri-8ff7660b4abd4822bd51e61dcd09de0c
+* author:	GM3Dscan (https://sketchfab.com/GM3Dscan)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Coelophysis bauri" (https://sketchfab.com/3d-models/coelophysis-bauri-8ff7660b4abd4822bd51e61dcd09de0c) by GM3Dscan (https://sketchfab.com/GM3Dscan) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
