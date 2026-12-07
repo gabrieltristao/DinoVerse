@@ -2204,3 +2204,36 @@ html {
   outline: 3px solid #d0eadb;
   outline-offset: 3px;
 }
+
+
+/* LOGO LATERAL - DINOVERSE */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 0;
+  text-align: left;
+}
+
+.sidebar-logo .sidebar-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 5px;
+}
+
+.sidebar-logo .sidebar-logo-text strong {
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.sidebar-logo .sidebar-logo-text small {
+  font-size: clamp(0.65rem, 0.8vw, 0.75rem);
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+}

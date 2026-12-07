@@ -9,7 +9,7 @@ export function renderNavigation() {
         aria-label="Voltar à tela inicial do DinoVerse"
         title="Voltar à tela inicial"
       >
-        <div>
+        <div class="sidebar-logo-text">
           <strong>DinoVerse</strong>
           <small>MUSEU VIRTUAL</small>
         </div>
