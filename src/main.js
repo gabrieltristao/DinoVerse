@@ -52,23 +52,6 @@ function saveHistory(view, data = {}, push = true) {
   }
 }
 
-function createWelcomeGuideSlot() {
-  const welcomeScreen = app.querySelector('.welcome-screen');
-
-  if (!welcomeScreen) return;
-
-  const slot = document.createElement('div');
-  slot.id = 'gestureGuideSlot';
-
-  const hero = welcomeScreen.querySelector('.hero');
-
-  if (hero) {
-    welcomeScreen.insertBefore(slot, hero);
-  } else {
-    welcomeScreen.prepend(slot);
-  }
-}
-
 function showWelcome(push = true) {
   currentScreen = 'welcome';
 
@@ -77,8 +60,6 @@ function showWelcome(push = true) {
   document.body.classList.add('welcome-active');
 
   app.innerHTML = renderMuseum();
-
-  createWelcomeGuideSlot();
 }
 
 function showMuseum(push = true) {

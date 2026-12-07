@@ -21,6 +21,7 @@ let lastSwipeAt = 0;
 let lastVerticalScrollAt = 0;
 
 let pinchStartDistance = null;
+
 let lastGuideScreen = null;
 
 const WASM_URL =
@@ -34,13 +35,13 @@ const ACTION_COOLDOWN = 1800;
 
 export function initializeGestures({
   getScreen,
-  getGuideContainer,
   onOpenPalm,
   onFingerCount,
   onSwipe,
   onConfirmSelection,
   onModelRotate,
   onModelZoom,
+  getGuideContainer,
   onToggleFossil
 }) {
   const panel = document.createElement('div');
@@ -63,17 +64,6 @@ export function initializeGestures({
   guide.id = 'gestureGuide';
   guide.hidden = true;
 
-  video = panel.querySelector('#gestureVideo');
-
-  panel.querySelector('#gestureToggle').addEventListener('click', async () => {
-    if (cameraStream) {
-      stopCamera();
-      return;
-    }
-
-    await startCamera();
-  });
-
   function mountGestureGuide() {
     const container = getGuideContainer?.();
 
@@ -86,15 +76,6 @@ export function initializeGestures({
 
   function renderGestureGuide(screen) {
     const guides = {
-      welcome: {
-        title: 'Tela inicial',
-        subtitle: 'Navegue pela apresentação',
-        gestures: [
-          ['↕️', 'Mover a mão verticalmente', 'Rolar a tela para cima e para baixo'],
-          ['✋', 'Palma aberta', 'Entrar no museu']
-        ]
-      },
-
       museum: {
         title: 'Visão geral',
         subtitle: 'Escolha uma era para explorar',
@@ -135,9 +116,7 @@ export function initializeGestures({
 
     let currentGuide;
 
-    if (screen === 'welcome') {
-      currentGuide = guides.welcome;
-    } else if (screen === 'museum') {
+    if (screen === 'museum') {
       currentGuide = guides.museum;
     } else if (isPeriodScreen(screen)) {
       currentGuide = guides.period;
@@ -179,7 +158,10 @@ export function initializeGestures({
   }
 
   function updateGestureGuide() {
-    if (!cameraStream) {
+    const screen = getScreen();
+
+    // O guia nunca aparece na tela inicial.
+    if (!cameraStream || screen === 'welcome') {
       guide.hidden = true;
       return;
     }
@@ -188,13 +170,22 @@ export function initializeGestures({
 
     guide.hidden = false;
 
-    const screen = getScreen();
-
     if (screen !== lastGuideScreen) {
       lastGuideScreen = screen;
       renderGestureGuide(screen);
     }
   }
+
+  video = panel.querySelector('#gestureVideo');
+
+  panel.querySelector('#gestureToggle').addEventListener('click', async () => {
+    if (cameraStream) {
+      stopCamera();
+      return;
+    }
+
+    await startCamera();
+  });
 
   async function startCamera() {
     const button = panel.querySelector('#gestureToggle');
@@ -242,8 +233,11 @@ export function initializeGestures({
 
       cameraBox.hidden = false;
       button.textContent = '✋ Desativar gestos';
-      status.textContent = 'Mostre sua mão para a câmera';
 
+      status.textContent =
+        getScreen() === 'welcome'
+          ? 'Entre no museu para utilizar os gestos'
+          : 'Mostre sua mão para a câmera';
       lastGuideScreen = null;
       updateGestureGuide();
 
@@ -477,6 +471,15 @@ export function initializeGestures({
   function recognizeHand(result) {
     const status = panel.querySelector('#gestureStatus');
 
+    const screen = getScreen();
+
+    // Não permite utilizar gestos na tela inicial.
+    if (screen === 'welcome') {
+      resetRecognition();
+      status.textContent = 'Entre no museu para utilizar os gestos';
+      return;
+    }
+
     const points = result.landmarks[0];
 
     const category =
@@ -488,7 +491,6 @@ export function initializeGestures({
     const fingerCount = countRaisedFingers(points);
 
     const now = performance.now();
-    const screen = getScreen();
 
     updateHandMovement(points, screen, now);
     updatePinchZoom(points, screen);
@@ -535,10 +537,7 @@ export function initializeGestures({
     if (!gesture) return;
 
     if (gesture === 'thumb-up') {
-      if (
-        screen !== 'welcome' &&
-        now - lastActionAt >= ACTION_COOLDOWN
-      ) {
+      if (now - lastActionAt >= ACTION_COOLDOWN) {
         lastActionAt = now;
         onToggleFossil?.();
         gestureSince = now;
@@ -549,11 +548,8 @@ export function initializeGestures({
 
     if (gesture === 'open-palm') {
       if (
-        screen === 'welcome' ||
-        (
-          screen !== 'museum' &&
-          now - lastActionAt >= ACTION_COOLDOWN
-        )
+        screen !== 'museum' &&
+        now - lastActionAt >= ACTION_COOLDOWN
       ) {
         lastActionAt = now;
         onOpenPalm?.();
