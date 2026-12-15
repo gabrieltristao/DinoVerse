@@ -22,7 +22,7 @@ A proposta é oferecer uma forma diferente de explorar a história dos dinossaur
 - MediaPipe
 - Web Speech API
 - Node.js e Express
-- Grok API
+- Groq API
 
 ## Como executar o projeto
 
@@ -30,7 +30,7 @@ A proposta é oferecer uma forma diferente de explorar a história dos dinossaur
 
 - Node.js instalado
 - Navegador com suporte à câmera e à Web Speech API
-- Chave de API da Grok para utilizar o assistente FOSSIL
+- Chave de API da Groq para utilizar o assistente FOSSIL
 
 ### Instalação
 
@@ -54,10 +54,10 @@ npm install
 
 ### Configuração do assistente virtual
 
-Na raiz do projeto, crie um arquivo `.env` e adicione sua chave da Grok:
+Na raiz do projeto, crie um arquivo `.env` e adicione sua chave da Groq:
 
 ```env
-GROK_API_KEY=sua_chave_aqui
+GROQ_API_KEY=sua_chave_aqui
 ```
 
 A chave é utilizada pelo servidor e não deve ser compartilhada ou publicada no repositório.
